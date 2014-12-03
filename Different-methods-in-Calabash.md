@@ -50,6 +50,9 @@ iphone_4in? [] | ^
 iphone_5? [] | ^
 iphone_app_emulated_on_ipad? [] | ^
 ipod? [] | ^
+ensure_ipad_emulation_1x [:opts]  | ^
+ensure_ipad_emulation_scale [:scale, :opts]  | ^
+device_family_iphone? [] | ^
 simulator? [] | None. Could we introduce? 
 
 However, should we introduce utility methods like `os`? (Major, minor)
@@ -65,7 +68,183 @@ wait_for_none_animating [:options] | Could be possible (we have a branch)
 wait_for_transition [:done_queries, :check_options, :animation_options] | I don't think this is possible
 
 ### Android
+Method name | iOS equivalent
+--- | --- 
 wait_for_activity [:activity_name, :options] | Does iOS have a similar app structure?
 wait_for_element_does_not_exist [:uiquery, :options] | iOS has a spelling mistake
 wait_for_text [:text, :options] | No such method
 wait_for_text_to_disappear [:text, :options] | ^
+
+## Orientation
+### iOS
+Method name | Android equivalent
+--- | --- 
+device_orientation [:force_down] | I don't think we can mess with the accelerometer 
+status_bar_orientation [] | What is this?
+landscape? [] | Nothing. We could probably introduce one
+portrait? [] | ^
+rotate_home_button_to [:dir] | What is this?
+rotation_candidates [] | ^
+home_direction [] | ^
+
+
+### Android
+Method name | iOS equivalent
+--- | --- 
+
+
+## Assertions
+### iOS
+Method name | Android equivalent
+--- | --- 
+should_see_date_picker [:picker_id] | None. 
+
+### Android
+Method name | iOS equivalent
+--- | --- 
+assert_text [:text, :should_find] | No such method
+has_text? [:text] | ^
+
+## Gestures
+### iOS
+Method name | Android equivalent
+--- | --- 
+wait_tap [:uiquery, :options] | tap_when_element_exists [:query_string, :options]
+tap_point [:x, :y] | None.
+touch_hold [:uiquery, :options] | long_press [:query_string, :options]
+scroll_to_cell [:options] | None
+scroll_to_collection_view_item [:item, :section, :opts] | ^
+scroll_to_collection_view_item_with_mark [:mark, :opts] | ^
+scroll_to_row_with_mark [:mark, :options] | ^
+two_finger_tap [:uiquery, :options] | None directly, but possible with MTG.
+touch_transition [:touch_q, :done_queries, :check_options, :animation_options] | None. What is this?
+move_wheel [:opts] | None. Is not even supported on iOS 7. Should we remove?
+
+
+### Android
+Method name | iOS equivalent
+--- | --- 
+pinch_in [:options] | Technically none
+pinch_out [:options] | ^
+pan_down [:options] | ^
+pan_left [:options] | ^
+pan_right [:options] | ^
+pan_up [:options] | ^
+flick_down [:options] | ^
+flick_left [:options] | ^
+flick_right [:options] | ^
+flick_up [:options] | ^
+scroll_down [:options] | ^
+scroll_to [:query_string, :options] | None?
+scroll_up [:options] | ^
+long_press [:query_string, :options] | touch_hold [:uiquery, :options]
+long_press_when_element_exists [:query_string, :options] | none.
+tap_when_element_exists [:query_string, :options] | wait_tap [:uiquery, :options]
+drag [:args] | None
+execute_gesture [:multi_touch_gesture] | None
+
+
+## TODO
+### iOS
+args_for_change_date_on_picker [:options]
+assert_home_direction [:expected]
+assert_map_results [:map_results, :msg]
+await_page [:clz, :args]
+calabash_exit [:opts]
+calabash_info [:msg]
+calabash_warn [:msg]
+connection []
+console_attach []
+countdown_mode? [:picker_id]
+date_and_time_mode? [:picker_id]
+date_mode? [:picker_id]
+date_picker_mode [:picker_id]
+date_time_from_picker [:picker_id]
+debug_logging? []
+each_cell [:opts, :block]
+each_cell_and_back [:opts, :block]
+escape_uia_string [:string]
+extract_query_and_options [:uiquery, :options]
+find_compatible_recording [:recording_name, :os, :rec_dir, :device, :candidates]
+full_console_logging? []
+identifier [:uiquery]
+keychain_accounts []
+keychain_accounts_for_service [:service]
+keychain_clear []
+keychain_clear_accounts_for_service [:service]
+keychain_delete_password [:service, :account]
+keychain_password [:service, :account]
+keychain_set_password [:service, :account, :password]
+launcher []
+load_recording [:recording, :rec_dir]
+location_for_place [:place]
+locations_for_place [:place]
+maximum_date_time_from_picker [:picker_id]
+minimum_date_time_from_picker [:picker_id]
+no_deprecation_warnings? []
+picker [:opts]
+picker_set_date_time [:target_dt, :options]
+playback_file_directories [:rec_dir]
+point_from [:query_result, :options]
+prepare_query_options [:uiquery, :options]
+q [:uiquery, :args]
+query_action_with_options [:action, :uiquery, :options]
+query_all [:uiquery, :args]
+query_map [:uiquery, :prop, :args]
+query_string_for_picker [:picker_id]
+raw_map [:query, :method_name, :method_args]
+recording_name_for [:recording_name, :os, :device]
+run_loop []
+send_app_to_background [:secs]
+send_uia_command [:opts]
+server_log_level []
+set_location [:options]
+set_server_log_level [:level]
+set_user_pref [:key, :val]
+simple_touch [:label, :args]
+stop_test_server []
+time_mode? [:picker_id]
+user_pref [:key]
+
+### Android
+
+####Android#####
+(ni) app_to_background [:secs]
+clear_app_data []
+clear_preferences [:name]
+connect_to_test_server []
+current_activity []
+deprecated_actions []
+disconnect_from_test_server []
+each_item [:opts, :block]
+(ni) element_is_not_hidden [:uiquery]
+evaluate_javascript [:query_string, :javascript, :opt]
+execute_uiquery [:uiquery]
+find_coordinate [:uiquery, :options]
+find_scrollable_view [:options]
+get_preferences [:name]
+install_app [:app_path]
+log [:message]
+make_http_request [:options]
+(ni) ni []
+performAction [:action, :arguments]
+perform_action [:action, :arguments]pull [:remote, :local]
+push [:local, :remote]
+query_result? [:uiquery]
+reinstall_apps []
+reinstall_test_server []
+removed_actions []
+select_context_menu_item [:view_uiquery, :menu_item_query_string]
+select_item_from_spinner [:item_query_string, :options]
+select_options_menu_item [:identifier, :options]
+set_date [:query_string, :year_or_datestring, :month, :day]
+set_default_device [:device]
+set_gps_coordinates [:latitude, :longitude]
+set_gps_coordinates_from_location [:location]
+set_preferences [:name, :hash]
+set_time [:query_string, :hour_or_timestring, :minute]
+step_deprecated []
+uninstall_apps []
+update_app [:app_path]
+url_for [:method]
+wake_up []
