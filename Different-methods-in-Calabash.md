@@ -167,7 +167,41 @@ execute_uiquery [:uiquery] | Private utility method. We should consider making t
 find_coordinate [:uiquery, :options] | ^
 query_result? [:uiquery] | ^
 find_scrollable_view [:options] | This might be useful for our users, however it can lead to timing issues.
-find_coordinate [:uiquery, :options] right? | point_from [:query_result, :options] right?
+find_coordinate [:uiquery, :options] | point_from [:query_result, :options] right?
+
+## Date/time
+### iOS
+Method name | Android equivalent
+
+
+### Android
+Method name | iOS equivalent
+
+
+## GPS
+### iOS
+Method name | Android equivalent
+
+
+### Android
+Method name | iOS equivalent
+
+
+## App/test-server management 
+### iOS
+Method name | Android equivalent
+stop_test_server [] | `shutdown_test_server` kills the application as well
+
+
+### Android
+Method name | iOS equivalent
+uninstall_apps [] | None. How do we (un)install apps on iOS?
+update_app [:app_path] | ^
+reinstall_apps [] | ^
+reinstall_test_server [] | ^
+install_app [:app_path]  | ^
+connect_to_test_server [] | Deprecated, should be removed.
+disconnect_from_test_server [] | ^
 
 ## TODO
 ### iOS
@@ -216,7 +250,6 @@ server_log_level []
 set_location [:options]
 set_server_log_level [:level]
 set_user_pref [:key, :val]
-stop_test_server []
 time_mode? [:picker_id]
 user_pref [:key]
 
@@ -226,22 +259,17 @@ user_pref [:key]
 (ni) app_to_background [:secs]
 clear_app_data []
 clear_preferences [:name]
-connect_to_test_server []| 
 deprecated_actions []
-disconnect_from_test_server []
 each_item [:opts, :block]
 (ni) element_is_not_hidden [:uiquery]
 evaluate_javascript [:query_string, :javascript, :opt]
 get_preferences [:name]
-install_app [:app_path]
 log [:message]
 make_http_request [:options]
 (ni) ni []
 performAction [:action, :arguments]
 perform_action [:action, :arguments]pull [:remote, :local]
 push [:local, :remote]
-reinstall_apps []
-reinstall_test_server []
 removed_actions []
 select_context_menu_item [:view_uiquery, :menu_item_query_string]
 select_item_from_spinner [:item_query_string, :options]
@@ -253,7 +281,5 @@ set_gps_coordinates_from_location [:location]
 set_preferences [:name, :hash]
 set_time [:query_string, :hour_or_timestring, :minute]
 step_deprecated []
-uninstall_apps []
-update_app [:app_path]
 url_for [:method]
 wake_up []
