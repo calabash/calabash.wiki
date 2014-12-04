@@ -251,6 +251,7 @@ locations_for_place [:place] | None
 
 ### Android
 I think Android should adopt the iOS way.
+
 Method name | iOS equivalent
 --- | --- 
 set_gps_coordinates [:latitude, :longitude] | `set_location [:options]`
