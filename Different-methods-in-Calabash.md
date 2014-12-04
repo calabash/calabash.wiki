@@ -172,6 +172,7 @@ find_coordinate [:uiquery, :options] | point_from [:query_result, :options] righ
 ## Date/time
 ### iOS
 Method name | Android equivalent
+--- | --- 
 args_for_change_date_on_picker [:options] | None
 countdown_mode? [:picker_id] | None
 query_string_for_picker [:picker_id] | None. This method seems wrong. Add Feature #2 ?
@@ -188,22 +189,26 @@ date_time_from_picker [:picker_id] | None
 
 ### Android
 Method name | iOS equivalent
+--- | --- 
 set_date [:query_string, :year_or_datestring, :month, :day] | `picker_set_date_time [:target_dt, :options]`
 set_time [:query_string, :hour_or_timestring, :minute] | `picker_set_date_time [:target_dt, :options]`
 
 ## Iterating over views
 ### iOS
 Method name | Android equivalent
+--- | --- 
 each_cell [:opts, :block] | What is a 'cell'? 
 each_cell_and_back [:opts, :block] | ^
 
 ### Android
 Method name | iOS equivalent
+--- | --- 
 each_item [:opts, :block] | Iterates over a listview. Does iOS have such a method?
 
 ## Recordings
 ### iOS
 Method name | Android equivalent
+--- | --- 
 load_recording [:recording, :rec_dir] | Recordings are not in Calabash-Android
 recording_name_for [:recording_name, :os, :device] | ^
 playback_file_directories [:rec_dir] | ^
@@ -211,10 +216,12 @@ find_compatible_recording [:recording_name, :os, :rec_dir, :device, :candidates]
 
 ### Android
 Method name | iOS equivalent
+--- | --- 
 
 ## Logging/deprecation
 ### iOS
 Method name | Android equivalent
+--- | --- 
 debug_logging? [] | None
 full_console_logging? [] | ^
 no_deprecation_warnings? [] | ^
@@ -228,6 +235,7 @@ set_server_log_level [:level] | ^
 
 ### Android
 Method name | iOS equivalent
+--- | --- 
 log [:message] | None apparently?
 step_deprecated [] | We should just adopt every iOS way
 deprecated_actions [] | Calabash has Actions
@@ -236,6 +244,7 @@ removed_actions [] | ^
 ## GPS
 ### iOS
 Method name | Android equivalent
+--- | --- 
 set_location [:options] | `set_gps_coordinates_from_location [:location]`
 location_for_place [:place] | None
 locations_for_place [:place] | None
@@ -243,12 +252,14 @@ locations_for_place [:place] | None
 ### Android
 I think Android should adopt the iOS way.
 Method name | iOS equivalent
+--- | --- 
 set_gps_coordinates [:latitude, :longitude] | `set_location [:options]`
 set_gps_coordinates_from_location [:location] | `set_location [:options]`
 
 ## App/test-server management 
 ### iOS
 Method name | Android equivalent
+--- | --- 
 stop_test_server [] | `shutdown_test_server` kills the application as well
 connection [] | What is this? Does it match `default_device`? 
 run_loop [] | Doesn't really make sense in Android
@@ -256,6 +267,7 @@ send_app_to_background [:secs] | None. We should probably add a way.
 
 ### Android
 Method name | iOS equivalent
+--- | --- 
 uninstall_apps [] | None. How do we (un)install apps on iOS?
 update_app [:app_path] | ^
 reinstall_apps [] | ^
