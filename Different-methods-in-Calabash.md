@@ -158,7 +158,7 @@ query_action_with_options [:action, :uiquery, :options] | ^
 query_all [:uiquery, :args] | Deprecated. We should remove
 query_map [:uiquery, :prop, :args] | Implemented as `query(uiquery,*args).map {|o| o[prop.to_s]}`. Should we remove? It seems like the method `query_result? [:uiquery]` in Calabash-Android
 point_from [:query_result, :options] | find_coordinate [:uiquery, :options] right?
-
+extract_query_and_options [:uiquery, :options] | What is this?
 
 ### Android
 Method name | iOS equivalent
@@ -172,26 +172,87 @@ find_coordinate [:uiquery, :options] | point_from [:query_result, :options] righ
 ## Date/time
 ### iOS
 Method name | Android equivalent
+args_for_change_date_on_picker [:options] | None
+countdown_mode? [:picker_id] | None
+query_string_for_picker [:picker_id] | None. This method seems wrong. Add Feature #2 ?
+maximum_date_time_from_picker [:picker_id] | None
+minimum_date_time_from_picker [:picker_id] | None
+picker [:opts] | None. Feature #2?
+picker_set_date_time [:target_dt, :options] | `set_date [:query_string, :year_or_datestring, :month, :day]` and `set_time [:query_string, :hour_or_timestring, :minute]`
+time_mode? [:picker_id] | None
+date_and_time_mode? [:picker_id] | None
+date_mode? [:picker_id] | None
+date_picker_mode [:picker_id] | None
+date_time_from_picker [:picker_id] | None
 
 
 ### Android
 Method name | iOS equivalent
+set_date [:query_string, :year_or_datestring, :month, :day] | `picker_set_date_time [:target_dt, :options]`
+set_time [:query_string, :hour_or_timestring, :minute] | `picker_set_date_time [:target_dt, :options]`
 
+## Iterating over views
+### iOS
+Method name | Android equivalent
+each_cell [:opts, :block] | What is a 'cell'? 
+each_cell_and_back [:opts, :block] | ^
+
+### Android
+Method name | iOS equivalent
+each_item [:opts, :block] | Iterates over a listview. Does iOS have such a method?
+
+## Recordings
+### iOS
+Method name | Android equivalent
+load_recording [:recording, :rec_dir] | Recordings are not in Calabash-Android
+recording_name_for [:recording_name, :os, :device] | ^
+playback_file_directories [:rec_dir] | ^
+find_compatible_recording [:recording_name, :os, :rec_dir, :device, :candidates] | ^
+
+### Android
+Method name | iOS equivalent
+
+## Logging/deprecation
+### iOS
+Method name | Android equivalent
+debug_logging? [] | None
+full_console_logging? [] | ^
+no_deprecation_warnings? [] | ^
+calabash_exit [:opts] | ^
+calabash_info [:msg] | ^
+calabash_warn [:msg] | ^
+console_attach [] | What is this?
+server_log_level [] | None - We should really add
+set_server_log_level [:level] | ^
+
+
+### Android
+Method name | iOS equivalent
+log [:message] | None apparently?
+step_deprecated [] | We should just adopt every iOS way
+deprecated_actions [] | Calabash has Actions
+removed_actions [] | ^
 
 ## GPS
 ### iOS
 Method name | Android equivalent
-
+set_location [:options] | `set_gps_coordinates_from_location [:location]`
+location_for_place [:place] | None
+locations_for_place [:place] | None
 
 ### Android
+I think Android should adopt the iOS way.
 Method name | iOS equivalent
-
+set_gps_coordinates [:latitude, :longitude] | `set_location [:options]`
+set_gps_coordinates_from_location [:location] | `set_location [:options]`
 
 ## App/test-server management 
 ### iOS
 Method name | Android equivalent
 stop_test_server [] | `shutdown_test_server` kills the application as well
-
+connection [] | What is this? Does it match `default_device`? 
+run_loop [] | Doesn't really make sense in Android
+send_app_to_background [:secs] | None. We should probably add a way.
 
 ### Android
 Method name | iOS equivalent
@@ -202,84 +263,41 @@ reinstall_test_server [] | ^
 install_app [:app_path]  | ^
 connect_to_test_server [] | Deprecated, should be removed.
 disconnect_from_test_server [] | ^
+make_http_request [:options] | Just a private command, could be replaced.
+set_default_device [:device] | I don't really like this method.
+wake_up [] | Wakes the device up (lockscreen). We could improve this I believe. 
+clear_app_data [] | Does iOS have such a thing?
 
 ## TODO
 ### iOS
-query_string_for_picker [:picker_id]
-args_for_change_date_on_picker [:options]
-assert_home_direction [:expected]
-await_page [:clz, :args]
-calabash_exit [:opts]
-calabash_info [:msg]
-calabash_warn [:msg]
-connection []
-console_attach []
-countdown_mode? [:picker_id]
-date_and_time_mode? [:picker_id]
-date_mode? [:picker_id]
-date_picker_mode [:picker_id]
-date_time_from_picker [:picker_id]
-debug_logging? []
-each_cell [:opts, :block]
-each_cell_and_back [:opts, :block]
-extract_query_and_options [:uiquery, :options]
-find_compatible_recording [:recording_name, :os, :rec_dir, :device, :candidates]
-full_console_logging? []
-keychain_accounts []
-keychain_accounts_for_service [:service]
-keychain_clear []
-keychain_clear_accounts_for_service [:service]
-keychain_delete_password [:service, :account]
-keychain_password [:service, :account]
-keychain_set_password [:service, :account, :password]
-launcher []
-load_recording [:recording, :rec_dir]
-location_for_place [:place]
-locations_for_place [:place]
-maximum_date_time_from_picker [:picker_id]
-minimum_date_time_from_picker [:picker_id]
-no_deprecation_warnings? []
-picker [:opts]
-picker_set_date_time [:target_dt, :options]
-playback_file_directories [:rec_dir]
-recording_name_for [:recording_name, :os, :device]
-run_loop []
-send_app_to_background [:secs]
-send_uia_command [:opts]
-server_log_level []
-set_location [:options]
-set_server_log_level [:level]
-set_user_pref [:key, :val]
-time_mode? [:picker_id]
-user_pref [:key]
+* assert_home_direction [:expected]
+* await_page [:clz, :args]
+* keychain_accounts []
+* keychain_accounts_for_service [:service]
+* keychain_clear []
+* keychain_clear_accounts_for_service [:service]
+* keychain_delete_password [:service, :account]
+* keychain_password [:service, :account]
+* keychain_set_password [:service, :account, :password]
+* launcher []
+* send_uia_command [:opts]
+* set_user_pref [:key, :val]
+* user_pref [:key]
 
 ### Android
 
 ####Android#####
-(ni) app_to_background [:secs]
-clear_app_data []
-clear_preferences [:name]
-deprecated_actions []
-each_item [:opts, :block]
-(ni) element_is_not_hidden [:uiquery]
-evaluate_javascript [:query_string, :javascript, :opt]
-get_preferences [:name]
-log [:message]
-make_http_request [:options]
-(ni) ni []
-performAction [:action, :arguments]
-perform_action [:action, :arguments]pull [:remote, :local]
-push [:local, :remote]
-removed_actions []
-select_context_menu_item [:view_uiquery, :menu_item_query_string]
-select_item_from_spinner [:item_query_string, :options]
-select_options_menu_item [:identifier, :options]
-set_date [:query_string, :year_or_datestring, :month, :day]
-set_default_device [:device]
-set_gps_coordinates [:latitude, :longitude]
-set_gps_coordinates_from_location [:location]
-set_preferences [:name, :hash]
-set_time [:query_string, :hour_or_timestring, :minute]
-step_deprecated []
-url_for [:method]
-wake_up []
+* (ni) app_to_background [:secs]
+* clear_preferences [:name]
+* (ni) element_is_not_hidden [:uiquery]
+* evaluate_javascript [:query_string, :javascript, :opt]
+* get_preferences [:name]
+* (ni) ni []
+* performAction [:action, :arguments]
+* perform_action [:action, :arguments]pull [:remote, :local]
+* push [:local, :remote]
+* select_context_menu_item [:view_uiquery, :menu_item_query_string]
+* select_item_from_spinner [:item_query_string, :options]
+* select_options_menu_item [:identifier, :options]
+* set_preferences [:name, :hash]
+* url_for [:method]
