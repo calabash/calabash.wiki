@@ -98,7 +98,7 @@ Method name | iOS equivalent
 Method name | Android equivalent
 --- | --- 
 should_see_date_picker [:picker_id] | None. This method is a bit weird as it takes a picker id.
-assert_map_results [:map_results, :msg] | 
+assert_map_results [:map_results, :msg] | I don't understand this
 
 ### Android
 Method name | iOS equivalent
@@ -156,12 +156,19 @@ raw_map [:query, :method_name, :method_args] | What is this?
 prepare_query_options [:uiquery, :options] | ^
 query_action_with_options [:action, :uiquery, :options] | ^
 query_all [:uiquery, :args] | Deprecated. We should remove
-query_map [:uiquery, :prop, :args] | Implemented as `query(uiquery,*args).map {|o| o[prop.to_s]}`. Should we remove? 
+query_map [:uiquery, :prop, :args] | Implemented as `query(uiquery,*args).map {|o| o[prop.to_s]}`. Should we remove? It seems like the method `query_result? [:uiquery]` in Calabash-Android
+point_from [:query_result, :options] | find_coordinate [:uiquery, :options] right?
 
 
 ### Android
 Method name | iOS equivalent
 --- | --- 
+execute_uiquery [:uiquery] | Private utility method. We should consider making these utility methods more private like scoping them in a non-extended (static?) module (e.g. `Utilities.execute_uiquery`)
+find_coordinate [:uiquery, :options] | ^
+query_result? [:uiquery] | ^
+find_scrollable_view [:options] | This might be useful for our users, however it can lead to timing issues.
+find_coordinate [:uiquery, :options] right? | point_from [:query_result, :options] right?
+
 ## TODO
 ### iOS
 query_string_for_picker [:picker_id]
@@ -201,7 +208,6 @@ no_deprecation_warnings? []
 picker [:opts]
 picker_set_date_time [:target_dt, :options]
 playback_file_directories [:rec_dir]
-point_from [:query_result, :options]
 recording_name_for [:recording_name, :os, :device]
 run_loop []
 send_app_to_background [:secs]
@@ -226,9 +232,6 @@ disconnect_from_test_server []
 each_item [:opts, :block]
 (ni) element_is_not_hidden [:uiquery]
 evaluate_javascript [:query_string, :javascript, :opt]
-execute_uiquery [:uiquery]
-find_coordinate [:uiquery, :options]
-find_scrollable_view [:options]
 get_preferences [:name]
 install_app [:app_path]
 log [:message]
@@ -237,7 +240,6 @@ make_http_request [:options]
 performAction [:action, :arguments]
 perform_action [:action, :arguments]pull [:remote, :local]
 push [:local, :remote]
-query_result? [:uiquery]
 reinstall_apps []
 reinstall_test_server []
 removed_actions []
