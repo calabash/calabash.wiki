@@ -97,13 +97,15 @@ Method name | iOS equivalent
 ### iOS
 Method name | Android equivalent
 --- | --- 
-should_see_date_picker [:picker_id] | None. 
+should_see_date_picker [:picker_id] | None. This method is a bit weird as it takes a picker id.
+assert_map_results [:map_results, :msg] | 
 
 ### Android
 Method name | iOS equivalent
 --- | --- 
 assert_text [:text, :should_find] | No such method
 has_text? [:text] | ^
+current_activity [] | Does iOS have a similar app structure?
 
 ## Gestures
 ### iOS
@@ -119,7 +121,7 @@ scroll_to_row_with_mark [:mark, :options] | ^
 two_finger_tap [:uiquery, :options] | None directly, but possible with MTG.
 touch_transition [:touch_q, :done_queries, :check_options, :animation_options] | None. What is this?
 move_wheel [:opts] | None. Is not even supported on iOS 7. Should we remove?
-
+simple_touch [:label, :args] | Deprecated, substitute for `tap_mark`
 
 ### Android
 Method name | iOS equivalent
@@ -143,12 +145,28 @@ tap_when_element_exists [:query_string, :options] | wait_tap [:uiquery, :options
 drag [:args] | None
 execute_gesture [:multi_touch_gesture] | None
 
+## Queries
+### iOS
+Method name | Android equivalent
+--- | --- 
+identifier [:uiquery] | None. I don't really like all these methods to queries. Consider implementing [Feature #2](https://github.com/calabash/calabash/wiki/Possible-Features#feature-2---query-results-as-classes)
+escape_uia_string [:string] | at the moment this is an alias for `escape_quotes` which Calabash-Android has
+q [:uiquery, :args] |  Shorthand alias for `query`. We don't have this in Calabash-Android. I sorta like it
+raw_map [:query, :method_name, :method_args] | What is this? 
+prepare_query_options [:uiquery, :options] | ^
+query_action_with_options [:action, :uiquery, :options] | ^
+query_all [:uiquery, :args] | Deprecated. We should remove
+query_map [:uiquery, :prop, :args] | Implemented as `query(uiquery,*args).map {|o| o[prop.to_s]}`. Should we remove? 
 
+
+### Android
+Method name | iOS equivalent
+--- | --- 
 ## TODO
 ### iOS
+query_string_for_picker [:picker_id]
 args_for_change_date_on_picker [:options]
 assert_home_direction [:expected]
-assert_map_results [:map_results, :msg]
 await_page [:clz, :args]
 calabash_exit [:opts]
 calabash_info [:msg]
@@ -163,11 +181,9 @@ date_time_from_picker [:picker_id]
 debug_logging? []
 each_cell [:opts, :block]
 each_cell_and_back [:opts, :block]
-escape_uia_string [:string]
 extract_query_and_options [:uiquery, :options]
 find_compatible_recording [:recording_name, :os, :rec_dir, :device, :candidates]
 full_console_logging? []
-identifier [:uiquery]
 keychain_accounts []
 keychain_accounts_for_service [:service]
 keychain_clear []
@@ -186,13 +202,6 @@ picker [:opts]
 picker_set_date_time [:target_dt, :options]
 playback_file_directories [:rec_dir]
 point_from [:query_result, :options]
-prepare_query_options [:uiquery, :options]
-q [:uiquery, :args]
-query_action_with_options [:action, :uiquery, :options]
-query_all [:uiquery, :args]
-query_map [:uiquery, :prop, :args]
-query_string_for_picker [:picker_id]
-raw_map [:query, :method_name, :method_args]
 recording_name_for [:recording_name, :os, :device]
 run_loop []
 send_app_to_background [:secs]
@@ -201,7 +210,6 @@ server_log_level []
 set_location [:options]
 set_server_log_level [:level]
 set_user_pref [:key, :val]
-simple_touch [:label, :args]
 stop_test_server []
 time_mode? [:picker_id]
 user_pref [:key]
@@ -212,8 +220,7 @@ user_pref [:key]
 (ni) app_to_background [:secs]
 clear_app_data []
 clear_preferences [:name]
-connect_to_test_server []
-current_activity []
+connect_to_test_server []| 
 deprecated_actions []
 disconnect_from_test_server []
 each_item [:opts, :block]
