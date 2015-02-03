@@ -15,3 +15,19 @@ query("something").first.text
 # Instead of
 query("something").first['text']
 ```
+
+## Feature #3 - Make assertions about the success/failure of a query
+
+```ruby
+> query("match") => success means i got back list with hash that contained views
+> query("match", :foobar) => success means i got back a list containing
+                 no-exceptional values - e.g. no "could not perform selector on object"
+```
+
+## Feature #4 - Make assertions about the arity of a query result
+```ruby
+> query("match").arity => # of results
+> query("match").unique? => arity 1
+> query("match").expect_unique
+> query("match").expect_arity(2)
+```
