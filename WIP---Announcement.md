@@ -65,7 +65,7 @@ The best place to comment is on GitHub, either with a pull-request or an issue.
 
 With Calabash 2.0, we plan to merge our support channels. We don't know yet what that will look like.  The Google Groups are a difficult place to do support.  Questions and answers cannot be curated, older post with incorrect information cannot be deleted, and the support formatted code is almost nil.  We have been discussing tools like Vanilla Forums and Discuss.  We'd like to hear from you.  Do you know of an awesome support tool?  We'll open topics on the Calabash iOS and Android groups where you can weigh in with your opinions.
 
-##### Q6 Why 2.0?
+##### Q7 Why 2.0?
 
 We feel like Calabash is ready for a 2.0 release. This API will feel like a dramatic departure from the old because you will need to refactor your test suites.  And we can't release a 1.x version because RubyGems .org already has a calabash version 1.2.6. :)
 
