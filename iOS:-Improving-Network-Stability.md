@@ -29,7 +29,7 @@ Local Wi-Fi routers, especially those on home networks, can be flaky. Even high-
 You should now see your computer's Wi-Fi indicator has changed to ![2015-04-02_11-22-50](https://cloud.githubusercontent.com/assets/466104/6961922/c9ddea10-d92f-11e4-8676-e0ff862c25e7.png).  Connect your devices to this new network, make a note of the new IPs, and start testing.
 
 
-### Tip: name your devices
+### Pro Tip: Name your devices.
 
 The Calabash iOS Server is a Bonjour web service.  You can avoid the hassle of determining the device's IP address by assigning names to your devices.  The names should not have spaces or characters that cannot be displayed plainly in a URL.
 
